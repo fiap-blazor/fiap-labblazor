@@ -1,3 +1,4 @@
+using FIAP.LabBlazor.Components.InjecaoDependencia;
 using FIAP.LabBlazor.WebApp.Client.Pages;
 using FIAP.LabBlazor.WebApp.Components;
 
@@ -7,6 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents()
     .AddInteractiveWebAssemblyComponents();
+
+builder.Services.AddScoped<IUsuarioServico, UsuarioServico>();
 
 var app = builder.Build();
 
